@@ -44,9 +44,10 @@ As telas de **atendimento** e de **avisos** pedem PIN. O painel da TV e a tela d
 
 - **Atendentes:** cada um tem o seu PIN, na **coluna B** da aba **ATENDENTES** (a coluna A é o nome). Atendente sem PIN não consegue entrar. A coluna B é formatada como texto, então PINs como `0123` mantêm o zero.
 - **Avisos:** um PIN único. No editor do Apps Script, vá em **Configurações do projeto > Propriedades do script** e crie a propriedade `URE_PIN_AVISOS` com o PIN desejado.
-- O PIN é digitado uma vez por computador e fica guardado no navegador. Ele é pedido de novo ao clicar em **Trocar atendente** ou **Sair**, ou quando for alterado na planilha ou nas propriedades.
+- O PIN **não fica guardado** no navegador. Depois do PIN certo, o servidor entrega uma *sessão* assinada, que é o que fica guardado. A sessão vale **até o fim do dia** (23:59, horário de São Paulo); no dia seguinte o PIN é pedido de novo. Ele também é pedido ao clicar em **Trocar atendente** ou **Sair**, ou quando for alterado na planilha ou nas propriedades.
+- As sessões são assinadas com um segredo guardado na propriedade do script `URE_SEGREDO`, criada sozinha. Apagar essa propriedade encerra todas as sessões abertas.
 - Depois de 5 PINs errados, o acesso daquele atendente (ou dos avisos) fica bloqueado por 5 minutos.
-- O PIN é conferido no servidor a cada ação (chamar, repetir, reiniciar, publicar, remover e salvar alternância).
+- A sessão é conferida no servidor a cada ação (chamar, repetir, reiniciar, publicar, remover e salvar alternância).
 
 ### Atualizar depois de mudar o código
 
@@ -75,7 +76,7 @@ Em **Acionadores > Adicionar acionador**, configure a função `atualizarNoticia
   - **Contínuo:** fica no ar o tempo todo.
   - **Repetir:** aparece por *X* segundos a cada *Y* segundos (intervalo mínimo de 20 s).
   - **Alternar com o painel:** o painel fica *N* segundos, depois cada aviso aparece por *M* segundos.
-- É possível definir um horário de início (hoje) e uma duração total em minutos (0 = até ser removido).
+- É possível definir um horário de início (hoje) e uma duração total em minutos (0 = até ser removido). Horários são sempre no horário de São Paulo, qualquer que seja o fuso do computador.
 - As imagens ficam guardadas numa aba oculta da planilha chamada `AVISOS_IMG`. **Não apague essa aba** enquanto houver avisos com imagem.
 
 ## Onde ficam os dados
@@ -85,10 +86,11 @@ Em **Acionadores > Adicionar acionador**, configure a função `atualizarNoticia
 | Fila, contadores, últimas chamadas | Propriedades do script (`URE_ESTADO_V1`) |
 | Avisos e alternância | Propriedades do script (`URE_AVISOS_V1`) |
 | Cópia do estado para as telas | Cache do script (as telas leem só daqui, sem gastar a cota diária das propriedades) |
-| Histórico de atendimentos | **Primeira aba** da planilha (mantenha-a como a primeira). Colunas: Data, Hora, Senha, Atendente, Tipo, Emissão, Espera (min) |
+| Histórico de atendimentos | **Primeira aba** da planilha (mantenha-a como a primeira). Colunas: Data, Hora, Senha, Atendente, Tipo, Emissão, Espera (min). Data, Hora e Emissão são gravadas como data/hora de verdade (não texto), então dá para filtrar e ordenar. |
 | Imagens dos avisos | Aba oculta `AVISOS_IMG` |
 | Lista de atendentes e PINs | Aba `ATENDENTES` (A = nome, B = PIN) |
 | PIN dos avisos | Propriedade do script `URE_PIN_AVISOS` |
+| Segredo das sessões | Propriedade do script `URE_SEGREDO` (criada sozinha) |
 | Notícias | Cache do script (15–20 min) |
 
 ## Funções de teste (rodar no editor do Apps Script)

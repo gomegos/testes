@@ -285,8 +285,8 @@ function limparAbaSeVazia_(s) {
 //       layout: 'lado'|'cartaz' (so com imagem), imagem: 'data:image/jpeg;base64,...' (opcional),
 //       modo: 'cont'|'rep'|'alt', cada / dura: segundos (so no modo rep),
 //       minutos: tempo total (0 = ate remover), inicioHora: 'HH:mm' (opcional, hoje) }
-function publicarAviso(d, pin) {
-  validarAvisos_(pin);
+function publicarAviso(d, token) {
+  validarSessao_(token, 'av');
   d = d || {};
   var tipo = (d.tipo === 'boasvindas' || d.tipo === 'sala') ? d.tipo : 'aviso';
   var titulo = limparTexto_(d.titulo, 80, false);
@@ -300,6 +300,7 @@ function publicarAviso(d, pin) {
   if (!titulo && !texto && !img) throw new Error('aviso vazio');
   var layout = img ? (d.layout === 'cartaz' ? 'cartaz' : 'lado') : 'texto';
   var modo = (d.modo === 'rep' || d.modo === 'alt') ? d.modo : 'cont';
+  var ateFimDoDia = d.minutos === 'dia';
   var min = parseInt(d.minutos, 10);
   if (!(min > 0)) min = 0;
   if (min > 1440) min = 1440;
@@ -320,6 +321,8 @@ function publicarAviso(d, pin) {
       if (t > agora) inicio = t;
     } catch (e) {}
   }
+  // "ate o fim do dia": ate as 23:59 de hoje no horario de Sao Paulo (nao no relogio do computador)
+  if (ateFimDoDia) min = Math.max(1, Math.floor((fimDoDia_() - inicio) / 60000));
   return comTrava_(function (s) {
     var vivos = (s.avisos || []).filter(function (a) { return !(a.ate && a.ate <= agora); });
     if (vivos.length >= MAX_AVISOS) throw new Error('limite de ' + MAX_AVISOS + ' avisos: remova um antes');
@@ -339,8 +342,8 @@ function publicarAviso(d, pin) {
 }
 
 // id = um aviso; sem id (ou 'todos') remove todos
-function removerAviso(id, pin) {
-  validarAvisos_(pin);
+function removerAviso(id, token) {
+  validarSessao_(token, 'av');
   return comTrava_(function (s) {
     var resto = [];
     (s.avisos || []).forEach(function (a) {
@@ -354,8 +357,8 @@ function removerAviso(id, pin) {
 }
 
 // Alternancia com o painel: segundos com o painel e segundos de cada aviso do modo 'alt'
-function salvarAlternancia(d, pin) {
-  validarAvisos_(pin);
+function salvarAlternancia(d, token) {
+  validarSessao_(token, 'av');
   d = d || {};
   var p = parseInt(d.painel, 10), a = parseInt(d.aviso, 10);
   if (!(p >= 8)) p = 8;
@@ -453,8 +456,8 @@ function novoId_(s) {
   return String(id);
 }
 
-function chamarProximo(nome, pin) {
-  var m = validarAtendente_(nome, pin);
+function chamarProximo(token) {
+  var m = validarSessao_(token, 'at');
   var item = null;
   var r = comTrava_(function (s) {
     if (s.fila.length === 0) return { vazio: true, estado: publico_(s) };
@@ -496,8 +499,8 @@ function chamarProximo(nome, pin) {
   return r;
 }
 
-function repetirChamada(nome, pin) {
-  validarAtendente_(nome, pin);
+function repetirChamada(token) {
+  validarSessao_(token, 'at');
   return comTrava_(function (s) {
     if (s.uS === '---') return { ok: false };
     s.chamadaId = novoId_(s);
@@ -510,8 +513,8 @@ function repetirChamada(nome, pin) {
 }
 
 // Zera a fila, a numeracao e os totais do dia. Os totais do mes e os avisos sao mantidos.
-function reiniciarSistema(nome, pin) {
-  validarAtendente_(nome, pin);
+function reiniciarSistema(token) {
+  validarSessao_(token, 'at');
   return comTrava_(function (s) {
     var guarda = { mes: s.mes, mesM: s.mesM, mesD: s.mesD, ultId: s.ultId };
     var novo = estadoPadrao_();
@@ -616,28 +619,123 @@ function validarAvisos_(pin) {
   CacheService.getScriptCache().remove(chave);
 }
 
+// ---------- sessao ----------
+// Depois do PIN certo, a tela recebe uma "sessao" e guarda SO ela no navegador (nunca o PIN).
+// A sessao e assinada com um segredo do servidor (propriedade URE_SEGREDO, criada sozinha),
+// vale ate o fim do dia (23:59, horario de Sao Paulo) e deixa de valer se o PIN for alterado.
+// Formato: tipo|nome|expira|assinatura
+var PROP_SEGREDO = 'URE_SEGREDO';
+
+function segredo_() {
+  var cache = CacheService.getScriptCache();
+  var c = cache.get('URE_SEGREDO_C');
+  if (c) return c;
+  var props = PropertiesService.getScriptProperties();
+  var sg = props.getProperty(PROP_SEGREDO);
+  if (!sg) {
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      sg = props.getProperty(PROP_SEGREDO);
+      if (!sg) { sg = Utilities.getUuid() + Utilities.getUuid(); props.setProperty(PROP_SEGREDO, sg); }
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  try { cache.put('URE_SEGREDO_C', sg, CACHE_SEG); } catch (e) {}
+  return sg;
+}
+
+function assinar_(txt) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(txt, segredo_()));
+}
+
+function fimDoDia_() {
+  return Utilities.parseDate(hoje_() + ' 23:59:59', FUSO, 'dd/MM/yyyy HH:mm:ss').getTime();
+}
+
+function criarSessao_(tipo, nome, pin) {
+  var base = tipo + '|' + encodeURIComponent(nome) + '|' + fimDoDia_();
+  return base + '|' + assinar_(base + '|' + String(pin).trim());
+}
+
+// tipo 'at' (atendente: devolve o nome) ou 'av' (avisos)
+function validarSessao_(token, tipo) {
+  var expirou = erroAcesso_('sua sessão terminou (novo dia ou PIN alterado). Digite o PIN de novo.');
+  var p = String(token || '').split('|');
+  if (p.length !== 4 || p[0] !== tipo) throw expirou;
+  var exp = parseInt(p[2], 10);
+  if (!(exp > new Date().getTime())) throw expirou;
+  var base = p[0] + '|' + p[1] + '|' + p[2];
+  var pin, nome = '';
+  if (tipo === 'at') {
+    try { nome = decodeURIComponent(p[1]); } catch (e) { throw expirou; }
+    var a = null;
+    lerAtendentes_().forEach(function (x) { if (x.nome === nome) a = x; });
+    if (!a || !a.pin) throw expirou;
+    pin = a.pin;
+  } else {
+    pin = PropertiesService.getScriptProperties().getProperty(PROP_PIN_AVISOS);
+    if (!pin) throw expirou;
+  }
+  if (assinar_(base + '|' + String(pin).trim()) !== p[3]) throw expirou;
+  return nome;
+}
+
 // Chamadas pela tela de login
 function entrarAtendente(nome, pin) {
-  return { ok: true, nome: validarAtendente_(nome, pin) };
+  var n = validarAtendente_(nome, pin);
+  return { ok: true, nome: n, sessao: criarSessao_('at', n, pin) };
 }
 
 function entrarAvisos(pin) {
   validarAvisos_(pin);
-  return { ok: true };
+  return { ok: true, sessao: criarSessao_('av', '', pin) };
+}
+
+// Chamada ao abrir a tela: a sessao guardada ainda vale?
+function conferirSessao(token, tipo) {
+  return { ok: true, nome: validarSessao_(token, tipo === 'av' ? 'av' : 'at') };
 }
 
 // ---------- planilha ----------
 // Grava uma linha na primeira aba da planilha:
 // Data | Hora | Senha | Atendente | Tipo | Emissao | Espera (min)
+// Data, Hora e Emissao vao como data/hora de verdade (nao como texto), montadas no fuso
+// da planilha: assim a data nao muda conforme a localidade da planilha (07/12 nunca vira 12 de julho)
+// e as colunas podem ser filtradas e ordenadas.
 function gravarAtendimento_(data) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheets()[0]; // Pega a primeira aba
-  sheet.appendRow([data.data, data.hora, data.senha, data.mesa,
-    data.tipo || '', data.emissao || '', data.espera === undefined ? '' : data.espera]);
+  var tz = ss.getSpreadsheetTimeZone() || FUSO;
+  function quando(hora) {   // 'dd/MM/yyyy' + 'HH:mm:ss' -> Date (ou o texto, se nao reconhecer)
+    try {
+      return hora ? Utilities.parseDate(data.data + ' ' + hora, tz, 'dd/MM/yyyy HH:mm:ss')
+                  : Utilities.parseDate(data.data, tz, 'dd/MM/yyyy');
+    } catch (e) { return hora || data.data; }
+  }
+  formatarColunas_(sheet);
+  sheet.appendRow([quando(''), quando(data.hora), data.senha, data.mesa,
+    data.tipo || '', data.emissao ? quando(data.emissao) : '', data.espera === undefined ? '' : data.espera]);
+}
+
+// Formato das colunas A (data), B e F (hora). Aplicado no maximo 1 vez a cada 6 h.
+function formatarColunas_(sheet) {
+  var cache = CacheService.getScriptCache();
+  if (cache.get('URE_FMT_OK')) return;
+  try {
+    var max = sheet.getMaxRows();
+    if (max >= 2) {
+      sheet.getRange(2, 1, max - 1, 1).setNumberFormat('dd/MM/yyyy');
+      sheet.getRange(2, 2, max - 1, 1).setNumberFormat('HH:mm:ss');
+      sheet.getRange(2, 6, max - 1, 1).setNumberFormat('HH:mm:ss');
+    }
+    cache.put('URE_FMT_OK', '1', CACHE_SEG);
+  } catch (e) {}
 }
 
 // Execute no editor para testar a gravacao na planilha
-function testeManual() {
+function testeManual() {   // data e horas no formato dd/MM/yyyy e HH:mm:ss (viram data/hora na planilha)
   gravarAtendimento_({ data: "11/05/2026", hora: "14:49:02", senha: "M-001", mesa: "Maria",
     tipo: "Matricula", emissao: "14:31:40", espera: 17.4 });
 }

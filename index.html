@@ -420,7 +420,7 @@ window.addEventListener('error', function (ev) {
 </div>
 
 <div id="status">Sem conex&#227;o com o servidor</div>
-<div id="versao">v26</div>
+<div id="versao">v27</div>
 
 <script>
 var TELA = '<?!= tela ?>';
@@ -432,8 +432,12 @@ var NEWS_ATUALIZA_MS = 15 * 60 * 1000;
 var mem = {};
 var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return (k in mem) ? mem[k] : null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; }
 };
+// versoes antigas guardavam o PIN no navegador: apaga
+store.del('URE_PIN_AT');
+store.del('URE_PIN_AV');
 
 function $(id) { return document.getElementById(id); }
 function el(tag, cls, txt) {
@@ -725,12 +729,13 @@ var emitindo = false;
 /* ---------- atendente ---------- */
 var chamando = false, confirmando = false, confTimer = null;
 
-// Atendente logado neste computador (nome + PIN ficam guardados no navegador)
+// Atendente logado neste computador: o navegador guarda o nome e a SESSAO (o PIN nunca fica guardado).
+// A sessao vale ate o fim do dia ou ate o PIN ser alterado.
 function mesaAtual() { return store.get('URE_ATENDENTE') || ''; }
-function pinAtual() { return store.get('URE_PIN_AT') || ''; }
+function sessaoAt() { return store.get('URE_SESSAO_AT') || ''; }
 
 function mostrarLoginAt(msg) {
-    store.set('URE_PIN_AT', '');
+    store.del('URE_SESSAO_AT');
     $('a-pin').value = '';
     $('a-login-msg').textContent = msg || '';
     if (mesaAtual()) $('a-mesa').value = mesaAtual();
@@ -748,7 +753,7 @@ function entrarAt() {
     gas('entrarAtendente', nome, pin)
         .then(function (r) {
             store.set('URE_ATENDENTE', r.nome);
-            store.set('URE_PIN_AT', pin);
+            store.set('URE_SESSAO_AT', r.sessao);
             $('a-nome').textContent = r.nome;
             $('a-login-msg').textContent = '';
             $('a-msg').textContent = '';
@@ -770,11 +775,11 @@ function falhaAt(err, msgPadrao) {
 
 function chamarProximo() {
     if (chamando) return;
-    if (!mesaAtual() || !pinAtual()) { mostrarLoginAt(); return; }
+    if (!mesaAtual() || !sessaoAt()) { mostrarLoginAt(); return; }
     chamando = true;
     $('a-btn-chamar').disabled = true;
     $('a-msg').textContent = '';
-    gas('chamarProximo', mesaAtual(), pinAtual())
+    gas('chamarProximo', sessaoAt())
         .then(function (r) {
             setOnline(true);
             if (r.vazio) $('a-msg').textContent = 'A fila est\u00e1 vazia.';
@@ -786,9 +791,9 @@ function chamarProximo() {
 }
 
 function chamarNovamente() {
-    if (!mesaAtual() || !pinAtual()) { mostrarLoginAt(); return; }
+    if (!mesaAtual() || !sessaoAt()) { mostrarLoginAt(); return; }
     $('a-msg').textContent = '';
-    gas('repetirChamada', mesaAtual(), pinAtual())
+    gas('repetirChamada', sessaoAt())
         .then(function (r) {
             if (r && r.ok) aplicarEstado(r.estado);
             else $('a-msg').textContent = 'Ainda n\u00e3o h\u00e1 senha para repetir.';
@@ -807,7 +812,7 @@ function reiniciar() {
     clearTimeout(confTimer);
     confirmando = false;
     b.textContent = 'Reiniciar banco';
-    gas('reiniciarSistema', mesaAtual(), pinAtual())
+    gas('reiniciarSistema', sessaoAt())
         .then(function (r) { aplicarEstado(r.estado); $('a-msg').textContent = 'Banco reiniciado.'; })
         .catch(function (err) { falhaAt(err, 'N\u00e3o foi poss\u00edvel reiniciar. Tente novamente.'); });
 }
@@ -886,9 +891,14 @@ var DICAS_AVISO = {
     sala: ['Reuni\u00e3o de Supervisores', 'Sala 3 \u00b7 2\u00ba andar'],
     aviso: ['Aviso', 'Atendimento suspenso das 12h \u00e0s 13h']
 };
+// Hora no horario de Sao Paulo (o mesmo do servidor), qualquer que seja o fuso do computador
 function horaCurta(ms) {
-    var d = new Date(ms);
-    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    try {
+        return new Date(ms).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) {
+        var d = new Date(ms);
+        return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
 }
 function duracaoTxt(seg) {
     if (seg >= 3600 && seg % 3600 === 0) return (seg / 3600) + ' h';
@@ -1000,18 +1010,6 @@ function tirarImagem() {
     $('av-file').value = '';
     mostrarOpcoesAviso();
 }
-function minutosAte(ini) {
-    // minutos entre o inicio do aviso e as 23:59 de hoje
-    var d = new Date();
-    var comeco = d.getTime();
-    if (ini && /^\d{1,2}:\d{2}$/.test(ini)) {
-        var p = ini.split(':');
-        var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), parseInt(p[0], 10), parseInt(p[1], 10), 0).getTime();
-        if (t > comeco) comeco = t;
-    }
-    var fim = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 0).getTime();
-    return Math.max(1, Math.round((fim - comeco) / 60000));
-}
 function publicarAvisoTela() {
     var t = $('av-in-titulo').value, x = $('av-in-texto').value;
     if (!t.trim() && !x.trim() && !avImg) { $('av-msg').textContent = 'Preencha o t\u00edtulo, a mensagem ou escolha uma imagem.'; return; }
@@ -1024,19 +1022,20 @@ function publicarAvisoTela() {
         return;
     }
     var ini = $('av-ini').value || '';
-    var minutos = $('av-dur').value === 'dia' ? minutosAte(ini) : $('av-dur').value;
+    // 'dia' = ate as 23:59 de hoje: o servidor calcula no horario de Sao Paulo
+    var minutos = $('av-dur').value;
     var b = $('av-btn-publicar');
     b.disabled = true;
     $('av-msg').textContent = 'Publicando...';
     gasT(60000, 'publicarAviso', [{ tipo: $('av-tipo').value, titulo: t, texto: x, minutos: minutos,
-        modo: modo, cada: cada * 60, dura: dura * 60, inicioHora: ini, layout: $('av-layout').value, imagem: avImg }, pinAv()])
+        modo: modo, cada: cada * 60, dura: dura * 60, inicioHora: ini, layout: $('av-layout').value, imagem: avImg }, sessaoAv()])
         .then(function (r) { setOnline(true); $('av-msg').textContent = 'Aviso publicado. O painel atualiza em poucos segundos.'; aplicarEstado(r.estado); })
         .catch(function (err) { falhaAv(err, 'av-msg', 'N\u00e3o foi poss\u00edvel publicar: '); })
         .then(function () { b.disabled = false; });
 }
 function removerAvisoTela(id) {
     $('av-msg').textContent = 'Removendo...';
-    gas('removerAviso', id || 'todos', pinAv())
+    gas('removerAviso', id || 'todos', sessaoAv())
         .then(function (r) { setOnline(true); $('av-msg').textContent = 'Removido.'; aplicarEstado(r.estado); })
         .catch(function (err) { falhaAv(err, 'av-msg', 'N\u00e3o foi poss\u00edvel remover: '); });
 }
@@ -1044,15 +1043,15 @@ function salvarAlternanciaTela() {
     var p = parseInt($('alt-painel').value, 10), a = parseInt($('alt-aviso').value, 10);
     if (!(p >= 8) || !(a >= 8)) { $('alt-msg').textContent = 'Use pelo menos 8 segundos em cada.'; return; }
     $('alt-msg').textContent = 'Salvando...';
-    gas('salvarAlternancia', { painel: p, aviso: a }, pinAv())
+    gas('salvarAlternancia', { painel: p, aviso: a }, sessaoAv())
         .then(function (r) { setOnline(true); $('alt-msg').textContent = 'Altern\u00e2ncia salva.'; aplicarEstado(r.estado); })
         .catch(function (err) { falhaAv(err, 'alt-msg', 'N\u00e3o foi poss\u00edvel salvar: '); });
 }
 
-// PIN dos avisos (fica guardado no navegador)
-function pinAv() { return store.get('URE_PIN_AV') || ''; }
+// Sessao dos avisos (o navegador guarda so a sessao, nunca o PIN)
+function sessaoAv() { return store.get('URE_SESSAO_AV') || ''; }
 function mostrarLoginAv(msg) {
-    store.set('URE_PIN_AV', '');
+    store.del('URE_SESSAO_AV');
     $('av-pin').value = '';
     $('av-login-msg').textContent = msg || '';
     $('av-login').classList.add('aberto');
@@ -1065,8 +1064,8 @@ function entrarAv() {
     b.disabled = true;
     $('av-login-msg').textContent = 'Conferindo...';
     gas('entrarAvisos', pin)
-        .then(function () {
-            store.set('URE_PIN_AV', pin);
+        .then(function (r) {
+            store.set('URE_SESSAO_AV', r.sessao);
             $('av-login-msg').textContent = '';
             $('av-login').classList.remove('aberto');
         })
@@ -1086,10 +1085,10 @@ function iniciarAvisos() {
     $('av-entrar').addEventListener('click', entrarAv);
     $('av-pin').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') entrarAv(); });
     $('av-sair').addEventListener('click', function () { mostrarLoginAv(); });
-    if (!pinAv()) {
+    if (!sessaoAv()) {
         mostrarLoginAv();
     } else {
-        gas('entrarAvisos', pinAv())
+        gas('conferirSessao', sessaoAv(), 'av')
             .catch(function (err) { if (ehErroAcesso(err)) mostrarLoginAv(textoErro(err)); });
     }
     $('av-tipo').addEventListener('change', dicaAviso);
@@ -1239,11 +1238,11 @@ function iniciarAtendimento() {
     $('a-entrar').addEventListener('click', entrarAt);
     $('a-pin').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') entrarAt(); });
     $('a-trocar').addEventListener('click', function () { mostrarLoginAt(); });
-    if (!m || !pinAtual()) {
+    if (!m || !sessaoAt()) {
         mostrarLoginAt();
     } else {
-        // confere em segundo plano se o PIN guardado ainda vale
-        gas('entrarAtendente', m, pinAtual())
+        // confere em segundo plano se a sessao guardada ainda vale
+        gas('conferirSessao', sessaoAt(), 'at')
             .catch(function (err) { if (ehErroAcesso(err)) mostrarLoginAt(textoErro(err)); });
     }
     $('a-btn-chamar').addEventListener('click', chamarProximo);
@@ -1272,7 +1271,7 @@ function iniciar() {
     if (TELA !== 'menu' && TELA !== 'painel') {
         document.addEventListener('visibilitychange', function () { if (!document.hidden) atualizar(); });
     }
-    $('versao').textContent = 'v26 \u00b7 ' + TELA + ' \u00b7 ok';
+    $('versao').textContent = 'v27 \u00b7 ' + TELA + ' \u00b7 ok';
 }
 
 if (document.readyState === 'loading') {
