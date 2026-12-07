@@ -46,7 +46,11 @@ As telas de **atendimento** e de **avisos** pedem PIN. O painel da TV e a tela d
 - **Avisos:** um PIN único. No editor do Apps Script, vá em **Configurações do projeto > Propriedades do script** e crie a propriedade `URE_PIN_AVISOS` com o PIN desejado.
 - O PIN **não fica guardado** no navegador. Depois do PIN certo, o servidor entrega uma *sessão* assinada, que é o que fica guardado. A sessão vale **até o fim do dia** (23:59, horário de São Paulo); no dia seguinte o PIN é pedido de novo. Ele também é pedido ao clicar em **Trocar atendente** ou **Sair**, ou quando for alterado na planilha ou nas propriedades.
 - As sessões são assinadas com um segredo guardado na propriedade do script `URE_SEGREDO`, criada sozinha. Apagar essa propriedade encerra todas as sessões abertas.
-- Depois de 5 PINs errados, o acesso daquele atendente (ou dos avisos) fica bloqueado por 5 minutos.
+- **Computador cadastrado:** depois que um atendente entra com o PIN certo num computador, esse computador fica cadastrado para ele (por 180 dias, renovados a cada entrada). Cada computador cadastrado tem a sua própria contagem de PINs errados, então quem tentar adivinhar o PIN de outro lugar **não bloqueia** o atendente no computador dele.
+- **Bloqueios por PIN errado:**
+  - No computador cadastrado: 5 erros bloqueiam só aquele computador por 5 minutos.
+  - Em computadores não cadastrados (contagem conjunta, por atendente): 5 erros bloqueiam por 5 minutos; 15 erros em até 6 horas bloqueiam por 6 horas. Isso deixa quem tenta adivinhar um PIN de 4 dígitos com poucas dezenas de tentativas por dia.
+  - Para liberar todos os bloqueios na hora, rode a função `desbloquearPins` no editor do Apps Script. Os computadores continuam cadastrados.
 - A sessão é conferida no servidor a cada ação (chamar, repetir, reiniciar, publicar, remover e salvar alternância).
 
 ### Atualizar depois de mudar o código
@@ -91,6 +95,7 @@ Em **Acionadores > Adicionar acionador**, configure a função `atualizarNoticia
 | Lista de atendentes e PINs | Aba `ATENDENTES` (A = nome, B = PIN) |
 | PIN dos avisos | Propriedade do script `URE_PIN_AVISOS` |
 | Segredo das sessões | Propriedade do script `URE_SEGREDO` (criada sozinha) |
+| Contagem de PINs errados | Cache do script (a propriedade `URE_DESBLOQ` muda quando se roda `desbloquearPins`) |
 | Notícias | Cache do script (15–20 min) |
 
 ## Funções de teste (rodar no editor do Apps Script)
@@ -100,6 +105,7 @@ Em **Acionadores > Adicionar acionador**, configure a função `atualizarNoticia
 | `testeManual` | Grava uma linha de exemplo na planilha |
 | `testeNoticias` | Lê as notícias e mostra o resultado em **Execuções/Registros** |
 | `testeEstado` | Mostra o estado atual da fila guardado no servidor |
+| `desbloquearPins` | Libera na hora todos os bloqueios por PIN errado |
 
 ## Problemas comuns
 

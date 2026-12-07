@@ -420,7 +420,7 @@ window.addEventListener('error', function (ev) {
 </div>
 
 <div id="status">Sem conex&#227;o com o servidor</div>
-<div id="versao">v27</div>
+<div id="versao">v28</div>
 
 <script>
 var TELA = '<?!= tela ?>';
@@ -750,8 +750,10 @@ function entrarAt() {
     var b = $('a-entrar');
     b.disabled = true;
     $('a-login-msg').textContent = 'Conferindo...';
-    gas('entrarAtendente', nome, pin)
+    // a marca de "computador cadastrado" deste atendente (se ja entrou aqui antes)
+    gas('entrarAtendente', nome, pin, store.get('URE_AP_AT_' + nome) || '')
         .then(function (r) {
+            if (r.aparelho) store.set('URE_AP_AT_' + r.nome, r.aparelho);
             store.set('URE_ATENDENTE', r.nome);
             store.set('URE_SESSAO_AT', r.sessao);
             $('a-nome').textContent = r.nome;
@@ -1063,8 +1065,9 @@ function entrarAv() {
     var b = $('av-entrar');
     b.disabled = true;
     $('av-login-msg').textContent = 'Conferindo...';
-    gas('entrarAvisos', pin)
+    gas('entrarAvisos', pin, store.get('URE_AP_AV') || '')
         .then(function (r) {
+            if (r.aparelho) store.set('URE_AP_AV', r.aparelho);
             store.set('URE_SESSAO_AV', r.sessao);
             $('av-login-msg').textContent = '';
             $('av-login').classList.remove('aberto');
@@ -1271,7 +1274,7 @@ function iniciar() {
     if (TELA !== 'menu' && TELA !== 'painel') {
         document.addEventListener('visibilitychange', function () { if (!document.hidden) atualizar(); });
     }
-    $('versao').textContent = 'v27 \u00b7 ' + TELA + ' \u00b7 ok';
+    $('versao').textContent = 'v28 \u00b7 ' + TELA + ' \u00b7 ok';
 }
 
 if (document.readyState === 'loading') {

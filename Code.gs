@@ -573,50 +573,93 @@ function getAtendentes() {
 // Atendimento: PIN de cada atendente (coluna B da aba ATENDENTES).
 // Avisos: um PIN unico, na propriedade do script URE_PIN_AVISOS
 //   (Configuracoes do projeto > Propriedades do script).
-// Depois de 5 PINs errados, aquele acesso fica bloqueado por 5 minutos.
+//
+// Protecao contra quem tenta adivinhar o PIN (o PIN tem so 4 digitos):
+//   - "Computador cadastrado": depois do PIN certo, o navegador recebe uma marca assinada pelo
+//     servidor (vale 180 dias, renovada a cada entrada). Cada computador cadastrado tem a sua
+//     PROPRIA contagem de erros: quem tenta adivinhar de outro lugar NAO bloqueia o atendente
+//     no computador dele.
+//   - Computadores nao cadastrados dividem uma contagem por atendente:
+//       5 erros  -> bloqueio de 5 minutos
+//       15 erros (em ate 6 h) -> bloqueio de 6 horas (so para computadores nao cadastrados)
+//     Isso limita quem tenta adivinhar a poucas dezenas de tentativas por dia.
+//   - Para liberar tudo na hora, rode desbloquearPins() no editor.
 var PROP_PIN_AVISOS = 'URE_PIN_AVISOS';
+var PROP_DESBLOQ = 'URE_DESBLOQ';     // muda a cada desbloquearPins(): zera todas as contagens
 var MAX_TENTATIVAS = 5;
 var BLOQUEIO_SEG = 300;
+var MAX_TENT_LONGO = 15;
+var BLOQUEIO_LONGO_SEG = 21600;       // 6 h (maximo do CacheService)
+var APARELHO_DIAS = 180;
 
 // erros de acesso comecam com "ACESSO:" para a tela pedir o PIN de novo
 function erroAcesso_(msg) { return new Error('ACESSO: ' + msg); }
-
-function checarBloqueio_(chave) {
-  var n = parseInt(CacheService.getScriptCache().get(chave) || '0', 10);
-  if (n >= MAX_TENTATIVAS) throw erroAcesso_('muitas tentativas com PIN errado. Aguarde 5 minutos e tente de novo.');
-}
-
-function registrarErro_(chave) {
-  var c = CacheService.getScriptCache();
-  var n = parseInt(c.get(chave) || '0', 10) + 1;
-  c.put(chave, String(n), BLOQUEIO_SEG);
-}
 
 function pinIgual_(digitado, certo) {
   return String(digitado === null || digitado === undefined ? '' : digitado).trim() === String(certo).trim();
 }
 
-// Confere nome + PIN do atendente e devolve o nome como esta na planilha
-function validarAtendente_(nome, pin) {
+// Marca do computador cadastrado: ap|conta|id|expira|assinatura (conta = 'at:Nome' ou 'av')
+function aparelhoValido_(ap, conta) {
+  var p = String(ap || '').split('|');
+  if (p.length !== 5 || p[0] !== 'ap') return '';
+  var c;
+  try { c = decodeURIComponent(p[1]); } catch (e) { return ''; }
+  if (c !== conta || !(parseInt(p[3], 10) > new Date().getTime())) return '';
+  if (assinar_(p.slice(0, 4).join('|')) !== p[4]) return '';
+  return p[2];
+}
+
+function novoAparelho_(conta, id) {
+  var base = 'ap|' + encodeURIComponent(conta) + '|' + (id || Utilities.getUuid()) + '|' +
+    (new Date().getTime() + APARELHO_DIAS * 86400000);
+  return base + '|' + assinar_(base);
+}
+
+// Confere o PIN com a contagem de erros certa e devolve a marca (nova ou renovada) do computador
+function conferirPin_(conta, digitado, certo, ap) {
+  var id = aparelhoValido_(ap, conta);
+  var ger = PropertiesService.getScriptProperties().getProperty(PROP_DESBLOQ) || '0';
+  var chave = 'URE_TENT_' + ger + '_' + (id ? 'D_' + id + '_' : '') + conta;
+  var c = CacheService.getScriptCache();
+  var curto = parseInt(c.get(chave) || '0', 10);
+  var longo = parseInt(c.get(chave + '_L') || '0', 10);
+  if (longo >= MAX_TENT_LONGO) {
+    throw erroAcesso_(id
+      ? 'muitas tentativas com PIN errado neste computador. Peça ao responsável para desbloquear.'
+      : 'muitas tentativas com PIN errado. Entre por um computador onde você já usou o PIN antes, ou peça ao responsável para desbloquear.');
+  }
+  if (curto >= MAX_TENTATIVAS) throw erroAcesso_('muitas tentativas com PIN errado. Aguarde 5 minutos e tente de novo.');
+  if (!pinIgual_(digitado, certo)) {
+    c.put(chave, String(curto + 1), BLOQUEIO_SEG);
+    c.put(chave + '_L', String(longo + 1), BLOQUEIO_LONGO_SEG);
+    throw erroAcesso_('PIN incorreto.');
+  }
+  c.removeAll([chave, chave + '_L']);
+  return novoAparelho_(conta, id);
+}
+
+// Confere nome + PIN do atendente; devolve o nome como esta na planilha e a marca do computador
+function validarAtendente_(nome, pin, ap) {
   var n = limparNome_(nome);
-  var chave = 'URE_TENT_AT_' + n;
-  checarBloqueio_(chave);
   var a = null;
   lerAtendentes_().forEach(function (x) { if (x.nome === n) a = x; });
   if (!a) throw erroAcesso_('atendente não encontrado na aba ATENDENTES.');
   if (!a.pin) throw erroAcesso_('o PIN de ' + a.nome + ' ainda não foi cadastrado (coluna B da aba ATENDENTES).');
-  if (!pinIgual_(pin, a.pin)) { registrarErro_(chave); throw erroAcesso_('PIN incorreto.'); }
-  CacheService.getScriptCache().remove(chave);
-  return a.nome;
+  return { nome: a.nome, aparelho: conferirPin_('at:' + a.nome, pin, a.pin, ap) };
 }
 
-function validarAvisos_(pin) {
-  var chave = 'URE_TENT_AV';
-  checarBloqueio_(chave);
+function validarAvisos_(pin, ap) {
   var certo = PropertiesService.getScriptProperties().getProperty(PROP_PIN_AVISOS);
   if (!certo) throw erroAcesso_('o PIN dos avisos ainda não foi configurado (propriedade URE_PIN_AVISOS do script).');
-  if (!pinIgual_(pin, certo)) { registrarErro_(chave); throw erroAcesso_('PIN incorreto.'); }
-  CacheService.getScriptCache().remove(chave);
+  return conferirPin_('av', pin, certo, ap);
+}
+
+// Execute no editor para liberar na hora todos os bloqueios por PIN errado
+// (os computadores cadastrados continuam cadastrados)
+function desbloquearPins() {
+  PropertiesService.getScriptProperties().setProperty(PROP_DESBLOQ, Utilities.getUuid().slice(0, 8));
+  Logger.log('Bloqueios de PIN liberados.');
 }
 
 // ---------- sessao ----------
@@ -683,14 +726,15 @@ function validarSessao_(token, tipo) {
 }
 
 // Chamadas pela tela de login
-function entrarAtendente(nome, pin) {
-  var n = validarAtendente_(nome, pin);
-  return { ok: true, nome: n, sessao: criarSessao_('at', n, pin) };
+// ap = marca do computador cadastrado (pode vir vazia); a resposta traz a marca nova/renovada
+function entrarAtendente(nome, pin, ap) {
+  var v = validarAtendente_(nome, pin, ap);
+  return { ok: true, nome: v.nome, sessao: criarSessao_('at', v.nome, pin), aparelho: v.aparelho };
 }
 
-function entrarAvisos(pin) {
-  validarAvisos_(pin);
-  return { ok: true, sessao: criarSessao_('av', '', pin) };
+function entrarAvisos(pin, ap) {
+  var aparelho = validarAvisos_(pin, ap);
+  return { ok: true, sessao: criarSessao_('av', '', pin), aparelho: aparelho };
 }
 
 // Chamada ao abrir a tela: a sessao guardada ainda vale?
