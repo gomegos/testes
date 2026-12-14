@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;}
+    .shot{position:absolute;inset:0;overflow:hidden;}
+    .cap{position:absolute;inset:0;}
+    .ouro-tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,56,.55) 0%,rgba(8,19,56,.82) 55%,rgba(4,10,34,.92) 100%);}
+    .fx,.kb{position:absolute;inset:0;}
+    .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    #m-flash{position:absolute;inset:0;z-index:80;opacity:0;background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#f6d98b 45%,#e0b04f 100%);mix-blend-mode:screen;}
+    .scrim{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(0deg,rgba(4,10,34,.88) 0%,rgba(4,10,34,.55) 45%,rgba(4,10,34,0) 100%);}
+    .cap-box{position:absolute;left:160px;bottom:140px;max-width:1300px;}
+    .cap-rule{width:140px;height:4px;background:#e0b04f;margin-bottom:22px;transform-origin:0 50%;}
+    .kicker{font-weight:700;font-size:30px;letter-spacing:.24em;text-transform:uppercase;color:#f6d98b;margin-bottom:14px;}
+    .cap-h{font-family:'Playfair Display',serif;font-weight:700;font-size:72px;line-height:1.08;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);}
+    .ouro-frame{position:absolute;left:250px;top:75px;width:620px;height:928px;padding:14px;background:linear-gradient(160deg,#f6d98b,#e0b04f 40%,#9c6f1c);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;}
+    .ouro-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+    .ouro-text{position:absolute;left:1000px;top:0;bottom:0;width:780px;display:flex;flex-direction:column;justify-content:center;}
+    .ouro-h{font-family:'Playfair Display',serif;font-weight:700;font-size:92px;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);}
+    .ouro-rule{width:180px;height:4px;background:#e0b04f;margin:34px 0 28px;transform-origin:0 50%;}
+    .ouro-sub{font-weight:600;font-size:34px;line-height:1.35;color:rgba(255,255,255,.88);max-width:700px;}
+    .w{display:inline-block;}
+  </style>
+  <div id="root" data-composition-id="montage" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="clip shot" id="m-trofeus" data-start="0" data-duration="4.364" data-track-index="1" style="z-index:10">
+      <div class="fx" id="m-trofeus-fx"><div class="kb" id="m-trofeus-kb"><img class="ph" id="m-trofeus-img" src="assets/photos/trofeus.jpg" data-var-src="foto_trofeus"></div></div>
+    </div>
+    <div class="clip shot" id="m-apresentadora" data-start="3.964" data-duration="3.672" data-track-index="2" style="z-index:11">
+      <div class="fx" id="m-apresentadora-fx"><div class="kb" id="m-apresentadora-kb"><img class="ph" id="m-apresentadora-img" src="assets/photos/apresentadora.jpg" data-var-src="foto_apresentadora"></div></div>
+    </div>
+    <div class="clip shot" id="m-discurso" data-start="7.636" data-duration="3.273" data-track-index="1" style="z-index:12">
+      <div class="fx" id="m-discurso-fx"><div class="kb" id="m-discurso-kb"><img class="ph" id="m-discurso-img" src="assets/photos/discurso.jpg" data-var-src="foto_discurso"></div></div>
+    </div>
+    <div class="clip shot" id="m-plateia" data-start="10.509" data-duration="3.673" data-track-index="2" style="z-index:13">
+      <div class="fx" id="m-plateia-fx"><div class="kb" id="m-plateia-kb"><img class="ph" id="m-plateia-img" src="assets/photos/plateia.jpg" data-var-src="foto_plateia"></div></div>
+    </div>
+    <div class="clip shot" id="m-risada" data-start="14.182" data-duration="2.727" data-track-index="1" style="z-index:14">
+      <div class="fx" id="m-risada-fx"><div class="kb" id="m-risada-kb"><img class="ph" id="m-risada-img" src="assets/photos/risada.jpg" data-var-src="foto_risada"></div></div>
+    </div>
+    <div class="clip shot" id="m-sorriso" data-start="16.509" data-duration="3.127" data-track-index="2" style="z-index:15">
+      <div class="fx" id="m-sorriso-fx"><div class="kb" id="m-sorriso-kb"><img class="ph" id="m-sorriso-img" src="assets/photos/sorriso.jpg" data-var-src="foto_sorriso"></div></div>
+    </div>
+    <div class="clip shot" id="m-olhar" data-start="19.636" data-duration="2.728" data-track-index="1" style="z-index:16">
+      <div class="fx" id="m-olhar-fx"><div class="kb" id="m-olhar-kb"><img class="ph" id="m-olhar-img" src="assets/photos/olhar.jpg" data-var-src="foto_olhar"></div></div>
+    </div>
+    <div class="clip shot" id="m-chamada" data-start="22.084" data-duration="3.552" data-track-index="2" style="z-index:17">
+      <div class="fx" id="m-chamada-fx"><div class="kb" id="m-chamada-kb"><img class="ph" id="m-chamada-img" src="assets/photos/chamada.jpg" data-var-src="foto_chamada"></div></div>
+    </div>
+    <div class="clip shot" id="m-comemoracao" data-start="25.636" data-duration="3.819" data-track-index="1" style="z-index:18">
+      <div class="fx" id="m-comemoracao-fx"><div class="kb" id="m-comemoracao-kb"><img class="ph" id="m-comemoracao-img" src="assets/photos/comemoracao.jpg" data-var-src="foto_comemoracao"></div></div>
+    </div>
+    <div class="clip shot" id="m-certificados" data-start="29.055" data-duration="4.218" data-track-index="2" style="z-index:19">
+      <div class="fx" id="m-certificados-fx"><div class="kb" id="m-certificados-kb"><img class="ph" id="m-certificados-img" src="assets/photos/certificados.jpg" data-var-src="foto_certificados"></div></div>
+    </div>
+    <div class="clip shot" id="m-escola-ouro" data-start="32.993" data-duration="4.643" data-track-index="1" style="z-index:20">
+      <div class="fx" id="m-escola-ouro-fx"><img class="ph" id="m-escola-ouro-bg" src="assets/photos/escola-ouro-fundo.jpg"><div class="ouro-tint" id="m-ouro-tint"></div>
+        <div class="ouro-frame" id="m-escola-ouro-frame"><img id="m-escola-ouro-img" src="assets/photos/escola-ouro.jpg"></div>
+        <div class="ouro-text" id="m-escola-ouro-text"><div class="kicker" id="m-ouro-k">Escola Ouro 2025</div><div class="ouro-h" id="m-ouro-h"><span class="w" id="m-ouro-h-w0">Resultados</span> <span class="w" id="m-ouro-h-w1">que</span> <span class="w" id="m-ouro-h-w2">inspiram</span></div><div class="ouro-rule" id="m-ouro-rule"></div><div class="ouro-sub" id="m-ouro-sub">Metas superadas com o compromisso de toda a comunidade escolar</div></div></div>
+    </div>
+    <div class="clip shot" id="m-alunos-1" data-start="37.636" data-duration="3.273" data-track-index="2" style="z-index:21">
+      <div class="fx" id="m-alunos-1-fx"><div class="kb" id="m-alunos-1-kb"><img class="ph" id="m-alunos-1-img" src="assets/photos/alunos-1.jpg" data-var-src="foto_alunos_1"></div></div>
+    </div>
+    <div class="clip shot" id="m-alunos-2" data-start="40.909" data-duration="4.518" data-track-index="1" style="z-index:22">
+      <div class="fx" id="m-alunos-2-fx"><div class="kb" id="m-alunos-2-kb"><img class="ph" id="m-alunos-2-img" src="assets/photos/alunos-2.jpg" data-var-src="foto_alunos_2"></div></div>
+    </div>
+        <div class="clip cap" id="m-cap-trofeus" data-start="0.7" data-duration="3.4" data-track-index="3" style="z-index:60">
+      <div class="scrim" id="m-cap-trofeus-scrim"></div><div class="cap-box" id="m-cap-trofeus-box"><div class="cap-rule" id="m-cap-trofeus-rule"></div><div class="kicker" id="m-cap-trofeus-k">Prêmio Escolas que Inspiram</div><div class="cap-h" id="m-cap-trofeus-h"><span class="w" id="m-cap-trofeus-h-w0">Um</span> <span class="w" id="m-cap-trofeus-h-w1">dia</span> <span class="w" id="m-cap-trofeus-h-w2">para</span> <span class="w" id="m-cap-trofeus-h-w3">celebrar</span> <span class="w" id="m-cap-trofeus-h-w4">quem</span> <span class="w" id="m-cap-trofeus-h-w5">transforma</span> <span class="w" id="m-cap-trofeus-h-w6">a</span> <span class="w" id="m-cap-trofeus-h-w7">educação</span></div></div>
+    </div>
+    <div class="clip cap" id="m-cap-plateia" data-start="11.409" data-duration="2.9" data-track-index="3" style="z-index:60">
+      <div class="scrim" id="m-cap-plateia-scrim"></div><div class="cap-box" id="m-cap-plateia-box"><div class="cap-rule" id="m-cap-plateia-rule"></div><div class="cap-h" id="m-cap-plateia-h"><span class="w" id="m-cap-plateia-h-w0">Encontros,</span> <span class="w" id="m-cap-plateia-h-w1">histórias</span> <span class="w" id="m-cap-plateia-h-w2">e</span> <span class="w" id="m-cap-plateia-h-w3">muita</span> <span class="w" id="m-cap-plateia-h-w4">emoção</span></div></div>
+    </div>
+    <div class="clip cap" id="m-cap-comemoracao" data-start="26.086" data-duration="3.3" data-track-index="3" style="z-index:60">
+      <div class="scrim" id="m-cap-comemoracao-scrim"></div><div class="cap-box" id="m-cap-comemoracao-box"><div class="cap-rule" id="m-cap-comemoracao-rule"></div><div class="cap-h" id="m-cap-comemoracao-h"><span class="w" id="m-cap-comemoracao-h-w0">Cada</span> <span class="w" id="m-cap-comemoracao-h-w1">conquista,</span> <span class="w" id="m-cap-comemoracao-h-w2">uma</span> <span class="w" id="m-cap-comemoracao-h-w3">história</span></div></div>
+    </div>
+    <div class="clip cap" id="m-cap-alunos-1" data-start="38.086" data-duration="5.6" data-track-index="3" style="z-index:60">
+      <div class="scrim" id="m-cap-alunos-1-scrim"></div><div class="cap-box" id="m-cap-alunos-1-box"><div class="cap-rule" id="m-cap-alunos-1-rule"></div><div class="cap-h" id="m-cap-alunos-1-h"><span class="w" id="m-cap-alunos-1-h-w0">A</span> <span class="w" id="m-cap-alunos-1-h-w1">alegria</span> <span class="w" id="m-cap-alunos-1-h-w2">que</span> <span class="w" id="m-cap-alunos-1-h-w3">move</span> <span class="w" id="m-cap-alunos-1-h-w4">a</span> <span class="w" id="m-cap-alunos-1-h-w5">escola</span></div></div>
+    </div>
+    <div id="m-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#m-trofeus-kb",{scale:1.12,x:0,y:0},{scale:1.0,x:-20,y:0,duration:4.364,ease:"none"},0);
+    tl.fromTo("#m-trofeus-fx",{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(75% at 50% 50%)",duration:0.6,ease:"power3.inOut"},0);
+    tl.fromTo("#m-cap-trofeus-scrim",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},0.7);
+    tl.fromTo("#m-cap-trofeus-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},0.7);
+    tl.fromTo("#m-cap-trofeus-k",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},0.8);
+    tl.fromTo("#m-cap-trofeus-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},0.95);
+    tl.fromTo("#m-cap-trofeus-box",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},3.8);
+    tl.fromTo("#m-cap-trofeus-scrim",{opacity:1},{opacity:0,duration:0.25,ease:"power2.in",immediateRender:false},3.8);
+    tl.fromTo("#m-apresentadora-kb",{scale:1.0,x:0,y:0},{scale:1.08,x:-30,y:10,duration:3.672,ease:"none"},3.964);
+    tl.fromTo("#m-apresentadora-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.4,ease:"power2.out"},3.964);
+    tl.fromTo("#m-discurso-kb",{scale:1.08,x:-30,y:0},{scale:1.0,x:0,y:0,duration:3.273,ease:"none"},7.636);
+    tl.fromTo("#m-plateia-kb",{scale:1.0,x:20,y:0},{scale:1.07,x:-20,y:-10,duration:3.673,ease:"none"},10.509);
+    tl.fromTo("#m-plateia-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.4,ease:"power2.out"},10.509);
+    tl.fromTo("#m-cap-plateia-scrim",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},11.409);
+    tl.fromTo("#m-cap-plateia-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},11.409);
+    tl.fromTo("#m-cap-plateia-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},11.659);
+    tl.fromTo("#m-cap-plateia-box",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},14.009);
+    tl.fromTo("#m-cap-plateia-scrim",{opacity:1},{opacity:0,duration:0.25,ease:"power2.in",immediateRender:false},14.009);
+    tl.fromTo("#m-risada-kb",{scale:1.04,x:0,y:0},{scale:1.12,x:-40,y:10,duration:2.727,ease:"none"},14.182);
+    tl.fromTo("#m-sorriso-kb",{scale:1.1,x:-20,y:0},{scale:1.02,x:10,y:0,duration:3.127,ease:"none"},16.509);
+    tl.fromTo("#m-sorriso-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.4,ease:"power2.out"},16.509);
+    tl.fromTo("#m-olhar-kb",{scale:1.0,x:0,y:0},{scale:1.08,x:-40,y:0,duration:2.728,ease:"none"},19.636);
+    tl.fromTo("#m-olhar-fx",{x:0,filter:"blur(0px)"},{x:-700,filter:"blur(22px)",duration:0.28,ease:"power3.in",immediateRender:false},22.084);
+    tl.fromTo("#m-chamada-kb",{scale:1.08,x:30,y:0},{scale:1.0,x:0,y:0,duration:3.552,ease:"none"},22.084);
+    tl.fromTo("#m-chamada-fx",{x:700,opacity:0.6,filter:"blur(22px)"},{x:0,opacity:1,filter:"blur(0px)",duration:0.4,ease:"expo.out"},22.084);
+    tl.fromTo("#m-flash",{opacity:0},{opacity:0.9,duration:0.12,ease:"power2.in",immediateRender:false},25.516);
+    tl.fromTo("#m-flash",{opacity:0.9},{opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},25.636);
+    tl.fromTo("#m-comemoracao-kb",{scale:1.0,x:0,y:10},{scale:1.08,x:0,y:-10,duration:3.819,ease:"none"},25.636);
+    tl.fromTo("#m-cap-comemoracao-scrim",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},26.086);
+    tl.fromTo("#m-cap-comemoracao-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},26.086);
+    tl.fromTo("#m-cap-comemoracao-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},26.336);
+    tl.fromTo("#m-cap-comemoracao-box",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},29.086);
+    tl.fromTo("#m-cap-comemoracao-scrim",{opacity:1},{opacity:0,duration:0.25,ease:"power2.in",immediateRender:false},29.086);
+    tl.fromTo("#m-certificados-kb",{scale:1.08,x:0,y:-10},{scale:1.0,x:0,y:10,duration:4.218,ease:"none"},29.055);
+    tl.fromTo("#m-certificados-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.4,ease:"power2.out"},29.055);
+    tl.fromTo("#m-certificados-fx",{x:0,filter:"blur(0px)"},{x:-700,filter:"blur(22px)",duration:0.28,ease:"power3.in",immediateRender:false},32.993);
+    tl.fromTo("#m-escola-ouro-bg",{scale:1.1},{scale:1.0,duration:4.643,ease:"none"},32.993);
+    tl.fromTo("#m-escola-ouro-frame",{scale:0.94,y:20,rotate:-1.5},{scale:1,y:0,rotate:0,duration:0.9,ease:"expo.out"},33.273);
+    tl.fromTo("#m-escola-ouro-img",{scale:1.0},{scale:1.06,duration:4.643,ease:"none"},32.993);
+    tl.fromTo("#m-ouro-k",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},33.723);
+    tl.fromTo("#m-ouro-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},33.973);
+    tl.fromTo("#m-ouro-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},34.273);
+    tl.fromTo("#m-ouro-sub",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.25,ease:"power4.out"},34.473);
+    tl.fromTo("#m-escola-ouro-text",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},37.186);
+    tl.fromTo("#m-escola-ouro-fx",{x:700,opacity:0.6,filter:"blur(22px)"},{x:0,opacity:1,filter:"blur(0px)",duration:0.4,ease:"expo.out"},32.993);
+    tl.fromTo("#m-flash",{opacity:0},{opacity:0.9,duration:0.12,ease:"power2.in",immediateRender:false},37.516);
+    tl.fromTo("#m-flash",{opacity:0.9},{opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},37.636);
+    tl.fromTo("#m-alunos-1-kb",{scale:1.0,x:20,y:0},{scale:1.08,x:-30,y:0,duration:3.273,ease:"none"},37.636);
+    tl.fromTo("#m-cap-alunos-1-scrim",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},38.086);
+    tl.fromTo("#m-cap-alunos-1-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},38.086);
+    tl.fromTo("#m-cap-alunos-1-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},38.336);
+    tl.fromTo("#m-cap-alunos-1-box",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},43.386);
+    tl.fromTo("#m-cap-alunos-1-scrim",{opacity:1},{opacity:0,duration:0.25,ease:"power2.in",immediateRender:false},43.386);
+    tl.fromTo("#m-alunos-2-kb",{scale:1.08,x:-20,y:0},{scale:1.0,x:20,y:0,duration:4.518,ease:"none"},40.909);
+    window.__timelines["montage"] = tl;
+  </script>
+</template>

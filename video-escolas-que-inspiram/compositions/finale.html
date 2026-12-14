@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;}
+    #f-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1b2f7a 0%,#081338 45%,#040a22 100%);}
+    .f-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+    #f-parabens{font-family:'Playfair Display',serif;font-weight:700;font-size:170px;line-height:1;
+      background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #f-parabens span{display:inline-block;background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #f-line{font-family:'Playfair Display',serif;font-weight:700;font-size:76px;color:#fff;margin-top:22px;}
+    #f-rule{width:420px;height:3px;margin:40px 0 30px;background:linear-gradient(90deg,rgba(224,176,79,0),#e0b04f,rgba(224,176,79,0));}
+    #f-thanks{font-weight:600;font-size:34px;line-height:1.4;color:rgba(255,255,255,.85);max-width:1250px;}
+    #f-crest{display:flex;align-items:center;gap:24px;}
+    #f-premio{font-family:'Playfair Display',serif;font-weight:700;font-size:84px;letter-spacing:.06em;
+      background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #f-name{font-family:'Playfair Display',serif;font-weight:700;font-size:84px;line-height:1.04;color:#fff;margin-top:10px;}
+    #f-year{font-weight:700;font-size:40px;letter-spacing:.5em;padding-left:.5em;color:#f6d98b;margin-top:30px;}
+    #f-ure{margin-top:20px;font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+
+    .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,#f6d98b 0%,rgba(224,176,79,.35) 45%,rgba(224,176,79,0) 70%);}
+    .w{display:inline-block;}
+
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div id="f-bg"></div>
+    <div class="bk" id="f-bk0" style="width:34px;height:34px;left:1793px;top:613px;opacity:0.4"></div>
+    <div class="bk" id="f-bk1" style="width:35px;height:35px;left:945px;top:560px;opacity:0.4"></div>
+    <div class="bk" id="f-bk2" style="width:18px;height:18px;left:398px;top:863px;opacity:0.29"></div>
+    <div class="bk" id="f-bk3" style="width:46px;height:46px;left:1277px;top:852px;opacity:0.18"></div>
+    <div class="bk" id="f-bk4" style="width:34px;height:34px;left:641px;top:185px;opacity:0.15"></div>
+    <div class="bk" id="f-bk5" style="width:46px;height:46px;left:105px;top:649px;opacity:0.44"></div>
+    <div class="bk" id="f-bk6" style="width:34px;height:34px;left:1359px;top:796px;opacity:0.32"></div>
+    <div class="bk" id="f-bk7" style="width:16px;height:16px;left:1296px;top:55px;opacity:0.39"></div>
+    <div class="bk" id="f-bk8" style="width:10px;height:10px;left:141px;top:76px;opacity:0.18"></div>
+    <div class="bk" id="f-bk9" style="width:21px;height:21px;left:1248px;top:70px;opacity:0.38"></div>
+    <div class="bk" id="f-bk10" style="width:26px;height:26px;left:922px;top:645px;opacity:0.4"></div>
+    <div class="bk" id="f-bk11" style="width:39px;height:39px;left:498px;top:695px;opacity:0.22"></div>
+    <div class="bk" id="f-bk12" style="width:6px;height:6px;left:1376px;top:127px;opacity:0.27"></div>
+    <div class="bk" id="f-bk13" style="width:23px;height:23px;left:853px;top:604px;opacity:0.45"></div>
+    <div class="f-stage" id="f-msg">
+      <div id="f-parabens"><span id="f-p0">P</span><span id="f-p1">a</span><span id="f-p2">r</span><span id="f-p3">a</span><span id="f-p4">b</span><span id="f-p5">é</span><span id="f-p6">n</span><span id="f-p7">s</span><span id="f-p8">!</span></div>
+      <div id="f-line"><span class="w" id="f-line-w0">a</span> <span class="w" id="f-line-w1">todas</span> <span class="w" id="f-line-w2">as</span> <span class="w" id="f-line-w3">escolas</span> <span class="w" id="f-line-w4">que</span> <span class="w" id="f-line-w5">inspiram</span></div>
+      <div id="f-rule"></div>
+      <div id="f-thanks" data-var-text="agradecimento">Gestores, professores, equipes e estudantes: obrigado por fazerem a diferença todos os dias.</div>
+    </div>
+    <div class="f-stage" id="f-mark">
+      <div id="f-crest"><svg id="f-laurel-l" class="laurel" viewBox="0 0 200 220" width="150" height="165"><defs><linearGradient id="f-laurel-l-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98b"/><stop offset="1" stop-color="#b8862c"/></linearGradient></defs><g  fill="url(#f-laurel-l-g)"><path d="M120.0 203.6 A 92 92 0 0 1 96.5 25.5" stroke="url(#f-laurel-l-g)" stroke-width="3.5" fill="none"/><ellipse cx="109.9" cy="214.4" rx="6.5" ry="17.0" transform="rotate(242.0 109.9 214.4)"/><ellipse cx="114.1" cy="190.8" rx="6.5" ry="17.0" transform="rotate(318.0 114.1 190.8)"/><ellipse cx="76.0" cy="202.1" rx="6.1" ry="16.0" transform="rotate(262.0 76.0 202.1)"/><ellipse cx="88.0" cy="181.3" rx="6.1" ry="16.0" transform="rotate(338.0 88.0 181.3)"/><ellipse cx="48.3" cy="178.8" rx="5.7" ry="15.0" transform="rotate(282.0 48.3 178.8)"/><ellipse cx="66.7" cy="163.4" rx="5.7" ry="15.0" transform="rotate(358.0 66.7 163.4)"/><ellipse cx="30.3" cy="147.6" rx="5.3" ry="13.9" transform="rotate(302.0 30.3 147.6)"/><ellipse cx="52.8" cy="139.4" rx="5.3" ry="13.9" transform="rotate(378.0 52.8 139.4)"/><ellipse cx="24.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(322.0 24.0 112.0)"/><ellipse cx="48.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(398.0 48.0 112.0)"/><ellipse cx="30.3" cy="76.4" rx="4.5" ry="11.9" transform="rotate(342.0 30.3 76.4)"/><ellipse cx="52.8" cy="84.6" rx="4.5" ry="11.9" transform="rotate(418.0 52.8 84.6)"/><ellipse cx="48.3" cy="45.2" rx="4.2" ry="10.9" transform="rotate(362.0 48.3 45.2)"/><ellipse cx="66.7" cy="60.6" rx="4.2" ry="10.9" transform="rotate(438.0 66.7 60.6)"/><ellipse cx="76.0" cy="21.9" rx="3.8" ry="9.9" transform="rotate(382.0 76.0 21.9)"/><ellipse cx="88.0" cy="42.7" rx="3.8" ry="9.9" transform="rotate(458.0 88.0 42.7)"/></g></svg><div id="f-premio">PRÊMIO</div><svg id="f-laurel-r" class="laurel" viewBox="0 0 200 220" width="150" height="165"><defs><linearGradient id="f-laurel-r-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98b"/><stop offset="1" stop-color="#b8862c"/></linearGradient></defs><g transform="translate(200,0) scale(-1,1)" fill="url(#f-laurel-r-g)"><path d="M120.0 203.6 A 92 92 0 0 1 96.5 25.5" stroke="url(#f-laurel-r-g)" stroke-width="3.5" fill="none"/><ellipse cx="109.9" cy="214.4" rx="6.5" ry="17.0" transform="rotate(242.0 109.9 214.4)"/><ellipse cx="114.1" cy="190.8" rx="6.5" ry="17.0" transform="rotate(318.0 114.1 190.8)"/><ellipse cx="76.0" cy="202.1" rx="6.1" ry="16.0" transform="rotate(262.0 76.0 202.1)"/><ellipse cx="88.0" cy="181.3" rx="6.1" ry="16.0" transform="rotate(338.0 88.0 181.3)"/><ellipse cx="48.3" cy="178.8" rx="5.7" ry="15.0" transform="rotate(282.0 48.3 178.8)"/><ellipse cx="66.7" cy="163.4" rx="5.7" ry="15.0" transform="rotate(358.0 66.7 163.4)"/><ellipse cx="30.3" cy="147.6" rx="5.3" ry="13.9" transform="rotate(302.0 30.3 147.6)"/><ellipse cx="52.8" cy="139.4" rx="5.3" ry="13.9" transform="rotate(378.0 52.8 139.4)"/><ellipse cx="24.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(322.0 24.0 112.0)"/><ellipse cx="48.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(398.0 48.0 112.0)"/><ellipse cx="30.3" cy="76.4" rx="4.5" ry="11.9" transform="rotate(342.0 30.3 76.4)"/><ellipse cx="52.8" cy="84.6" rx="4.5" ry="11.9" transform="rotate(418.0 52.8 84.6)"/><ellipse cx="48.3" cy="45.2" rx="4.2" ry="10.9" transform="rotate(362.0 48.3 45.2)"/><ellipse cx="66.7" cy="60.6" rx="4.2" ry="10.9" transform="rotate(438.0 66.7 60.6)"/><ellipse cx="76.0" cy="21.9" rx="3.8" ry="9.9" transform="rotate(382.0 76.0 21.9)"/><ellipse cx="88.0" cy="42.7" rx="3.8" ry="9.9" transform="rotate(458.0 88.0 42.7)"/></g></svg></div>
+      <div id="f-name">ESCOLAS QUE INSPIRAM</div>
+      <div id="f-year">2026</div>
+      <div id="f-ure">Unidade Regional de Ensino de Araçatuba</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-bg",{opacity:0},{opacity:1,duration:0.6,ease:"power2.inOut"},0);
+    tl.fromTo(".bk",{opacity:0,y:40},{opacity:1,y:-70,duration:9.439,ease:"none"},0);
+    tl.fromTo("#f-parabens span",{opacity:0,filter:"blur(8px)",y:14},{opacity:1,filter:"blur(0px)",y:0,duration:0.4,stagger:0.07,ease:"power4.out"},0.55);
+    tl.fromTo("#f-line .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},1.35);
+    tl.fromTo("#f-rule",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},1.9);
+    tl.fromTo("#f-thanks",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},2.2);
+    tl.fromTo("#f-msg",{opacity:1,filter:"blur(0px)",scale:1},{opacity:0,filter:"blur(10px)",scale:0.97,duration:0.3,ease:"power2.in"},5.6);
+    tl.fromTo("#f-mark",{opacity:0},{opacity:1,duration:0.01},5.85);
+    tl.fromTo("#f-laurel-l",{opacity:0,x:40,rotate:-12},{opacity:1,x:0,rotate:0,duration:0.9,ease:"expo.out"},5.85);
+    tl.fromTo("#f-laurel-r",{opacity:0,x:-40,rotate:12},{opacity:1,x:0,rotate:0,duration:0.9,ease:"expo.out"},5.85);
+    tl.fromTo("#f-premio",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power4.out"},5.95);
+    tl.fromTo("#f-name",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power4.out"},6.2);
+    tl.fromTo("#f-year",{opacity:0,filter:"blur(8px)",scale:1.12},{opacity:1,filter:"blur(0px)",scale:1,duration:0.6,ease:"expo.out"},6.45);
+    tl.fromTo("#f-ure",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},6.8);
+    window.__timelines["finale"] = tl;
+  </script>
+</template>

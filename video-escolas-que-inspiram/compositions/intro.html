@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;}
+    #intro-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1b2f7a 0%,#081338 45%,#040a22 100%);}
+    #intro-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    #intro-crest{display:flex;align-items:center;gap:28px;}
+    #intro-premio{font-family:'Playfair Display',serif;font-weight:700;font-size:118px;letter-spacing:.06em;color:#e0b04f;
+      background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #intro-premio span{display:inline-block;background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #intro-title{font-family:'Playfair Display',serif;font-weight:700;font-size:112px;line-height:1.02;color:#fff;text-align:center;margin-top:18px;text-shadow:0 6px 30px rgba(0,0,0,.45);}
+    #intro-rule{width:520px;height:3px;margin:34px 0 26px;background:linear-gradient(90deg,rgba(224,176,79,0),#e0b04f,rgba(224,176,79,0));transform-origin:50% 50%;}
+    #intro-year{font-weight:700;font-size:46px;letter-spacing:.5em;color:#f6d98b;padding-left:.5em;}
+    #intro-ure{margin-top:22px;font-weight:600;font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);}
+
+    .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,#f6d98b 0%,rgba(224,176,79,.35) 45%,rgba(224,176,79,0) 70%);}
+    .w{display:inline-block;}
+
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div id="intro-bg"></div>
+    <div class="bk" id="intro-bk0" style="width:26px;height:26px;left:328px;top:444px;opacity:0.33"></div>
+    <div class="bk" id="intro-bk1" style="width:10px;height:10px;left:1701px;top:588px;opacity:0.15"></div>
+    <div class="bk" id="intro-bk2" style="width:43px;height:43px;left:138px;top:971px;opacity:0.29"></div>
+    <div class="bk" id="intro-bk3" style="width:8px;height:8px;left:196px;top:484px;opacity:0.26"></div>
+    <div class="bk" id="intro-bk4" style="width:21px;height:21px;left:205px;top:604px;opacity:0.26"></div>
+    <div class="bk" id="intro-bk5" style="width:42px;height:42px;left:273px;top:1010px;opacity:0.19"></div>
+    <div class="bk" id="intro-bk6" style="width:46px;height:46px;left:1213px;top:1010px;opacity:0.14"></div>
+    <div class="bk" id="intro-bk7" style="width:43px;height:43px;left:832px;top:90px;opacity:0.44"></div>
+    <div class="bk" id="intro-bk8" style="width:8px;height:8px;left:1160px;top:919px;opacity:0.16"></div>
+    <div class="bk" id="intro-bk9" style="width:32px;height:32px;left:315px;top:593px;opacity:0.16"></div>
+    <div class="bk" id="intro-bk10" style="width:25px;height:25px;left:1167px;top:875px;opacity:0.35"></div>
+    <div class="bk" id="intro-bk11" style="width:12px;height:12px;left:1211px;top:624px;opacity:0.33"></div>
+    <div class="bk" id="intro-bk12" style="width:29px;height:29px;left:219px;top:600px;opacity:0.35"></div>
+    <div class="bk" id="intro-bk13" style="width:42px;height:42px;left:142px;top:673px;opacity:0.19"></div>
+    <div id="intro-stage">
+      <div id="intro-crest"><svg id="intro-laurel-l" class="laurel" viewBox="0 0 200 220" width="150" height="165"><defs><linearGradient id="intro-laurel-l-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98b"/><stop offset="1" stop-color="#b8862c"/></linearGradient></defs><g  fill="url(#intro-laurel-l-g)"><path d="M120.0 203.6 A 92 92 0 0 1 96.5 25.5" stroke="url(#intro-laurel-l-g)" stroke-width="3.5" fill="none"/><ellipse cx="109.9" cy="214.4" rx="6.5" ry="17.0" transform="rotate(242.0 109.9 214.4)"/><ellipse cx="114.1" cy="190.8" rx="6.5" ry="17.0" transform="rotate(318.0 114.1 190.8)"/><ellipse cx="76.0" cy="202.1" rx="6.1" ry="16.0" transform="rotate(262.0 76.0 202.1)"/><ellipse cx="88.0" cy="181.3" rx="6.1" ry="16.0" transform="rotate(338.0 88.0 181.3)"/><ellipse cx="48.3" cy="178.8" rx="5.7" ry="15.0" transform="rotate(282.0 48.3 178.8)"/><ellipse cx="66.7" cy="163.4" rx="5.7" ry="15.0" transform="rotate(358.0 66.7 163.4)"/><ellipse cx="30.3" cy="147.6" rx="5.3" ry="13.9" transform="rotate(302.0 30.3 147.6)"/><ellipse cx="52.8" cy="139.4" rx="5.3" ry="13.9" transform="rotate(378.0 52.8 139.4)"/><ellipse cx="24.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(322.0 24.0 112.0)"/><ellipse cx="48.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(398.0 48.0 112.0)"/><ellipse cx="30.3" cy="76.4" rx="4.5" ry="11.9" transform="rotate(342.0 30.3 76.4)"/><ellipse cx="52.8" cy="84.6" rx="4.5" ry="11.9" transform="rotate(418.0 52.8 84.6)"/><ellipse cx="48.3" cy="45.2" rx="4.2" ry="10.9" transform="rotate(362.0 48.3 45.2)"/><ellipse cx="66.7" cy="60.6" rx="4.2" ry="10.9" transform="rotate(438.0 66.7 60.6)"/><ellipse cx="76.0" cy="21.9" rx="3.8" ry="9.9" transform="rotate(382.0 76.0 21.9)"/><ellipse cx="88.0" cy="42.7" rx="3.8" ry="9.9" transform="rotate(458.0 88.0 42.7)"/></g></svg><div id="intro-premio"><span id="intro-p0">P</span><span id="intro-p1">R</span><span id="intro-p2">Ê</span><span id="intro-p3">M</span><span id="intro-p4">I</span><span id="intro-p5">O</span></div><svg id="intro-laurel-r" class="laurel" viewBox="0 0 200 220" width="150" height="165"><defs><linearGradient id="intro-laurel-r-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98b"/><stop offset="1" stop-color="#b8862c"/></linearGradient></defs><g transform="translate(200,0) scale(-1,1)" fill="url(#intro-laurel-r-g)"><path d="M120.0 203.6 A 92 92 0 0 1 96.5 25.5" stroke="url(#intro-laurel-r-g)" stroke-width="3.5" fill="none"/><ellipse cx="109.9" cy="214.4" rx="6.5" ry="17.0" transform="rotate(242.0 109.9 214.4)"/><ellipse cx="114.1" cy="190.8" rx="6.5" ry="17.0" transform="rotate(318.0 114.1 190.8)"/><ellipse cx="76.0" cy="202.1" rx="6.1" ry="16.0" transform="rotate(262.0 76.0 202.1)"/><ellipse cx="88.0" cy="181.3" rx="6.1" ry="16.0" transform="rotate(338.0 88.0 181.3)"/><ellipse cx="48.3" cy="178.8" rx="5.7" ry="15.0" transform="rotate(282.0 48.3 178.8)"/><ellipse cx="66.7" cy="163.4" rx="5.7" ry="15.0" transform="rotate(358.0 66.7 163.4)"/><ellipse cx="30.3" cy="147.6" rx="5.3" ry="13.9" transform="rotate(302.0 30.3 147.6)"/><ellipse cx="52.8" cy="139.4" rx="5.3" ry="13.9" transform="rotate(378.0 52.8 139.4)"/><ellipse cx="24.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(322.0 24.0 112.0)"/><ellipse cx="48.0" cy="112.0" rx="4.9" ry="12.9" transform="rotate(398.0 48.0 112.0)"/><ellipse cx="30.3" cy="76.4" rx="4.5" ry="11.9" transform="rotate(342.0 30.3 76.4)"/><ellipse cx="52.8" cy="84.6" rx="4.5" ry="11.9" transform="rotate(418.0 52.8 84.6)"/><ellipse cx="48.3" cy="45.2" rx="4.2" ry="10.9" transform="rotate(362.0 48.3 45.2)"/><ellipse cx="66.7" cy="60.6" rx="4.2" ry="10.9" transform="rotate(438.0 66.7 60.6)"/><ellipse cx="76.0" cy="21.9" rx="3.8" ry="9.9" transform="rotate(382.0 76.0 21.9)"/><ellipse cx="88.0" cy="42.7" rx="3.8" ry="9.9" transform="rotate(458.0 88.0 42.7)"/></g></svg></div>
+      <div id="intro-title"><span class="w" id="intro-t1-w0">ESCOLAS</span> <span class="w" id="intro-t1-w1">QUE</span><br><span class="w" id="intro-t2-w0">INSPIRAM</span></div>
+      <div id="intro-rule"></div>
+      <div id="intro-year">2026</div>
+      <div id="intro-ure">Unidade Regional de Ensino de Araçatuba</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-bg",{scale:1.08},{scale:1,duration:6.4,ease:"none"},0);
+    tl.fromTo(".bk",{y:30},{y:-60,duration:6.4,ease:"none"},0);
+    tl.fromTo("#intro-laurel-l",{opacity:0.6,x:40,rotate:-12},{opacity:1,x:0,rotate:0,duration:0.9,ease:"expo.out"},0);
+    tl.fromTo("#intro-laurel-r",{opacity:0.6,x:-40,rotate:12},{opacity:1,x:0,rotate:0,duration:0.9,ease:"expo.out"},0);
+    tl.fromTo("#intro-premio span",{opacity:0.0,filter:"blur(6px)",y:10},{opacity:1,filter:"blur(0px)",y:0,duration:0.35,stagger:0.09,ease:"power4.out"},0.15);
+    tl.fromTo("#intro-title .w",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,stagger:0.12,ease:"power4.out"},1.25);
+    tl.fromTo("#intro-rule",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},1.9);
+    tl.fromTo("#intro-year",{opacity:0,filter:"blur(8px)",scale:1.12},{opacity:1,filter:"blur(0px)",scale:1,duration:0.6,ease:"expo.out"},2.05);
+    tl.fromTo("#intro-ure",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},2.6);
+    // zoom through as the first photo irises open
+    tl.fromTo("#intro-stage",{scale:1,opacity:1,filter:"blur(0px)"},{scale:1.35,opacity:0,filter:"blur(14px)",duration:0.55,ease:"power3.in"},5.584);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
