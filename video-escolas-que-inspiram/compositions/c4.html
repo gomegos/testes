@@ -1,0 +1,85 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;background:#040a22;}
+    .shot,.card{position:absolute;inset:0;overflow:hidden;}
+    .fx,.kb{position:absolute;inset:0;}
+    .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .grid{background:radial-gradient(ellipse at 50% 45%,#13245e 0%,#081338 55%,#040a22 100%);}
+    .pan{position:absolute;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 2px rgba(246,217,139,.55);}
+    .pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .card-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1b2f7a 0%,#081338 45%,#040a22 100%);}
+    .card-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+    .card-k{font-weight:700;font-size:34px;letter-spacing:.3em;text-transform:uppercase;color:#f6d98b;padding-left:.3em;}
+    .card-rule{width:360px;height:3px;margin:30px 0 30px;background:linear-gradient(90deg,rgba(224,176,79,0),#e0b04f,rgba(224,176,79,0));}
+    .card-t{font-family:'Playfair Display',serif;font-weight:700;font-size:104px;line-height:1.05;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45);max-width:1500px;}
+    .scrim{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(0deg,rgba(4,10,34,.88) 0%,rgba(4,10,34,.55) 45%,rgba(4,10,34,0) 100%);}
+    .cap{position:absolute;inset:0;}
+    .cap-box{position:absolute;left:160px;bottom:140px;max-width:1400px;}
+    .cap-rule{width:140px;height:4px;background:#e0b04f;margin-bottom:22px;transform-origin:0 50%;}
+    .cap-h{font-family:'Playfair Display',serif;font-weight:700;font-size:72px;line-height:1.08;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);}
+    .ouro-tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,19,56,.55) 0%,rgba(8,19,56,.82) 55%,rgba(4,10,34,.92) 100%);}
+    .ouro-frame{position:absolute;left:250px;top:75px;width:620px;height:928px;padding:14px;background:linear-gradient(160deg,#f6d98b,#e0b04f 40%,#9c6f1c);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;}
+    .ouro-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+    .ouro-text{position:absolute;left:1000px;top:0;bottom:0;width:780px;display:flex;flex-direction:column;justify-content:center;}
+    .ouro-k{font-weight:700;font-size:32px;letter-spacing:.24em;text-transform:uppercase;color:#f6d98b;margin-bottom:18px;}
+    .ouro-h{font-family:'Playfair Display',serif;font-weight:700;font-size:92px;line-height:1.04;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5);}
+    .ouro-rule{width:180px;height:4px;background:#e0b04f;margin:34px 0 28px;transform-origin:0 50%;}
+    .ouro-sub{font-weight:600;font-size:34px;line-height:1.35;color:rgba(255,255,255,.88);max-width:700px;}
+
+    .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,#f6d98b 0%,rgba(224,176,79,.35) 45%,rgba(224,176,79,0) 70%);}
+    .w{display:inline-block;}
+
+  </style>
+  <div id="root" data-composition-id="c4" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="clip card" id="c4-card" data-start="0" data-duration="5.56" data-track-index="1" style="z-index:5">
+      <div class="fx" id="c4-card-fx"><img class="ph" id="c4-ouro-bg" src="assets/photos/escola-ouro-fundo.jpg"><div class="ouro-tint"></div>
+      <div class="ouro-frame" id="c4-ouro-frame"><img id="c4-ouro-img" src="assets/photos/escola-ouro.jpg"></div>
+      <div class="ouro-text" id="c4-ouro-text"><div class="ouro-k" id="c4-k">04 · Escola Ouro 2025</div><div class="ouro-h" id="c4-t"><span class="w" id="c4-t-w0">Resultados</span> <span class="w" id="c4-t-w1">que</span> <span class="w" id="c4-t-w2">inspiram</span></div><div class="ouro-rule" id="c4-rule"></div><div class="ouro-sub" id="c4-sub">Metas superadas com o compromisso de toda a comunidade escolar</div></div></div>
+    </div>
+    <div class="clip shot" id="c4-i0" data-start="4.96" data-duration="2.481" data-track-index="2" style="z-index:10"><div class="fx" id="c4-i0-fx"><div class="kb" id="c4-i0-kb"><img class="ph" id="c4-i0-img" src="assets/photos/p201.jpg"></div></div></div>
+    <div class="clip shot" id="c4-i1" data-start="7.091" data-duration="2.532" data-track-index="3" style="z-index:11"><div class="fx" id="c4-i1-fx"><div class="kb" id="c4-i1-kb"><img class="ph" id="c4-i1-img" src="assets/photos/p204.jpg"></div></div></div>
+    <div class="clip shot grid" id="c4-i2" data-start="9.623" data-duration="3.273" data-track-index="2" style="z-index:12"><div class="pan" id="c4-i2-p0" style="left:28px;top:28px;width:924px;height:1024px"><img id="c4-i2-p0-img" src="assets/photos/p216.jpg"></div><div class="pan" id="c4-i2-p1" style="left:968px;top:28px;width:924px;height:1024px"><img id="c4-i2-p1-img" src="assets/photos/p228.jpg"></div></div>
+    <div class="clip shot" id="c4-i3" data-start="12.896" data-duration="2.182" data-track-index="3" style="z-index:13"><div class="fx" id="c4-i3-fx"><div class="kb" id="c4-i3-kb"><img class="ph" id="c4-i3-img" src="assets/photos/p225.jpg"></div></div></div>
+    <div class="clip shot grid" id="c4-i4" data-start="15.078" data-duration="3.818" data-track-index="2" style="z-index:14"><div class="pan" id="c4-i4-p0" style="left:28px;top:28px;width:1160px;height:1024px"><img id="c4-i4-p0-img" src="assets/photos/p213.jpg"></div><div class="pan" id="c4-i4-p1" style="left:1204px;top:28px;width:688px;height:504px"><img id="c4-i4-p1-img" src="assets/photos/p210.jpg"></div><div class="pan" id="c4-i4-p2" style="left:1204px;top:548px;width:688px;height:504px"><img id="c4-i4-p2-img" src="assets/photos/p219.jpg"></div></div>
+    <div class="clip shot" id="c4-i5" data-start="18.896" data-duration="2.182" data-track-index="3" style="z-index:15"><div class="fx" id="c4-i5-fx"><div class="kb" id="c4-i5-kb"><img class="ph" id="c4-i5-img" src="assets/photos/p207.jpg"></div></div></div>
+    <div class="clip shot" id="c4-i6" data-start="21.078" data-duration="3.622" data-track-index="2" style="z-index:16"><div class="fx" id="c4-i6-fx"><div class="kb" id="c4-i6-kb"><img class="ph" id="c4-i6-img" src="assets/photos/p222.jpg"></div></div></div>
+        <div class="clip cap" id="c4-i6-cap" data-start="21.378" data-duration="3.622" data-track-index="4" style="z-index:60">
+      <div class="scrim" id="c4-i6-cap-scrim"></div><div class="cap-box" id="c4-i6-cap-box"><div class="cap-rule" id="c4-i6-cap-rule"></div><div class="cap-h" id="c4-i6-cap-h"><span class="w" id="c4-i6-cap-h-w0">Metas</span> <span class="w" id="c4-i6-cap-h-w1">superadas,</span> <span class="w" id="c4-i6-cap-h-w2">juntos</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#c4-card-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.44999999999999996,ease:"power2.out"},0);
+    tl.fromTo("#c4-ouro-bg",{scale:1.1},{scale:1.0,duration:5.56,ease:"none"},0);
+    tl.fromTo("#c4-ouro-frame",{scale:0.94,y:20,rotate:-1.5},{scale:1,y:0,rotate:0,duration:0.9,ease:"expo.out"},0.35);
+    tl.fromTo("#c4-ouro-img",{scale:1.0},{scale:1.06,duration:5.56,ease:"none"},0);
+    tl.fromTo("#c4-k",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},0.8);
+    tl.fromTo("#c4-t .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.08,ease:"power4.out"},1.05);
+    tl.fromTo("#c4-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},1.35);
+    tl.fromTo("#c4-sub",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.25,ease:"power4.out"},1.55);
+    tl.fromTo("#c4-ouro-text",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},4.81);
+    tl.fromTo("#c4-i0-kb",{scale:1.0,x:20,y:0},{scale:1.07,x:-20,y:-10,duration:2.481,ease:"none"},4.96);
+    tl.fromTo("#c4-i0-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power2.out"},4.96);
+    tl.fromTo("#c4-i1-kb",{scale:1.08,x:-30,y:0},{scale:1.0,x:0,y:0,duration:2.532,ease:"none"},7.091);
+    tl.fromTo("#c4-i1-fx",{opacity:0,filter:"blur(12px)"},{opacity:1,filter:"blur(0px)",duration:0.35,ease:"power2.out"},7.091);
+    tl.fromTo("#c4-i2-p0",{x:-80,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"expo.out"},9.623);
+    tl.fromTo("#c4-i2-p0-img",{scale:1.0},{scale:1.08,duration:3.273,ease:"none"},9.623);
+    tl.fromTo("#c4-i2-p1",{x:80,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"expo.out"},9.713);
+    tl.fromTo("#c4-i2-p1-img",{scale:1.08},{scale:1.0,duration:3.273,ease:"none"},9.623);
+    tl.fromTo("#c4-i3-kb",{scale:1.08,x:-30,y:0},{scale:1.0,x:0,y:0,duration:2.182,ease:"none"},12.896);
+    tl.fromTo("#c4-i4-p0",{x:-80,y:0,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"expo.out"},15.078);
+    tl.fromTo("#c4-i4-p0-img",{scale:1.0},{scale:1.08,duration:3.818,ease:"none"},15.078);
+    tl.fromTo("#c4-i4-p1",{x:0,y:-80,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"expo.out"},15.168);
+    tl.fromTo("#c4-i4-p1-img",{scale:1.08},{scale:1.0,duration:3.818,ease:"none"},15.078);
+    tl.fromTo("#c4-i4-p2",{x:0,y:80,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"expo.out"},15.258);
+    tl.fromTo("#c4-i4-p2-img",{scale:1.0},{scale:1.08,duration:3.818,ease:"none"},15.078);
+    tl.fromTo("#c4-i5-kb",{scale:1.0,x:20,y:0},{scale:1.07,x:-20,y:-10,duration:2.182,ease:"none"},18.896);
+    tl.fromTo("#c4-i6-kb",{scale:1.08,x:-30,y:0},{scale:1.0,x:0,y:0,duration:3.622,ease:"none"},21.078);
+    tl.fromTo("#c4-i6-cap-scrim",{opacity:0},{opacity:1,duration:0.5,ease:"power2.out"},21.378);
+    tl.fromTo("#c4-i6-cap-rule",{scaleX:0},{scaleX:1,duration:0.6,ease:"expo.out"},21.378);
+    tl.fromTo("#c4-i6-cap-h .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.14,stagger:0.07,ease:"power4.out"},21.578);
+    tl.fromTo("#c4-i6-cap-box",{opacity:1,filter:"blur(0px)"},{opacity:0,filter:"blur(8px)",duration:0.2,ease:"power2.in"},24.7);
+    tl.fromTo("#c4-i6-cap-scrim",{opacity:1},{opacity:0,duration:0.25,ease:"power2.in",immediateRender:false},24.7);
+    window.__timelines["c4"] = tl;
+  </script>
+</template>

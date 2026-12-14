@@ -4,8 +4,7 @@
     #intro-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1b2f7a 0%,#081338 45%,#040a22 100%);}
     #intro-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
     #intro-crest{display:flex;align-items:center;gap:28px;}
-    #intro-premio{font-family:'Playfair Display',serif;font-weight:700;font-size:118px;letter-spacing:.06em;color:#e0b04f;
-      background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    #intro-premio{font-family:'Playfair Display',serif;font-weight:700;font-size:118px;letter-spacing:.06em;}
     #intro-premio span{display:inline-block;background:linear-gradient(180deg,#f6d98b 10%,#e0b04f 55%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
     #intro-title{font-family:'Playfair Display',serif;font-weight:700;font-size:112px;line-height:1.02;color:#fff;text-align:center;margin-top:18px;text-shadow:0 6px 30px rgba(0,0,0,.45);}
     #intro-rule{width:520px;height:3px;margin:34px 0 26px;background:linear-gradient(90deg,rgba(224,176,79,0),#e0b04f,rgba(224,176,79,0));transform-origin:50% 50%;}
@@ -51,7 +50,6 @@
     tl.fromTo("#intro-rule",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},1.9);
     tl.fromTo("#intro-year",{opacity:0,filter:"blur(8px)",scale:1.12},{opacity:1,filter:"blur(0px)",scale:1,duration:0.6,ease:"expo.out"},2.05);
     tl.fromTo("#intro-ure",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.3,ease:"power4.out"},2.6);
-    // zoom through as the first photo irises open
     tl.fromTo("#intro-stage",{scale:1,opacity:1,filter:"blur(0px)"},{scale:1.35,opacity:0,filter:"blur(14px)",duration:0.55,ease:"power3.in"},5.584);
     window.__timelines["intro"] = tl;
   </script>
